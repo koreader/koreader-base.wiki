@@ -1,2 +1,1 @@
-
-* A real example for hunting bug in KPV's cache system: https://github.com/koreader/kindlepdfviewer/pull/475
+* A real example for bug hunting in KPV's cache system: https://github.com/koreader/kindlepdfviewer/pull/475
