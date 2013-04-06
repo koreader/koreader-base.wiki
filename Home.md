@@ -6,6 +6,7 @@ koreader-base is the backend that powsers KOReader and KindlePdfViewer.
 
 
 ## Dev Documents
+* [[Coding Style]]
 * [[How to collaborate with Git|CollaboratingWithGit]]
 * [[APIs|API]]
 * [Build Environment Setup Guide][build_env], by @Kai771
