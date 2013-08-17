@@ -11,6 +11,7 @@ koreader-base is the backend that powsers KOReader and KindlePdfViewer.
 * [[APIs|API]]
 * [Build Environment Setup Guide][build_env], by @Kai771
 * [Bug Hunting in Koreader-basae][bug-hunt-base]
+* [[Remote debugging with gdbserver]]
 
 [build_env]:http://www.mobileread.com/forums/showpost.php?p=2227307&postcount=658
 [bug-hunt-base]:https://github.com/koreader/koreader-base/wiki/Bug-hunting-in-koreader-base
