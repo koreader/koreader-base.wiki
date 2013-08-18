@@ -6,6 +6,20 @@ First of all, you need to make a debug build. If you have already built KOReader
 make clean
 ```
 
+## disable stripping in koreader-base
+
+Edit `koreader-base/Makefile`. For for the following lines and comment them as below:
+
+```
+#ifndef EMULATE_READER
+#       $(STRIP) --strip-unneeded \
+#               $(OUTPUT_DIR)/extr \
+#               $(OUTPUT_DIR)/sdcv \
+#               $(LUAJIT) \
+#               $(OUTPUT_DIR)/libs/*.so*
+#endif
+```
+
 ## koreader-base building settings
 
 Edit `koreader-base/Makefile.defs`. Look for the following line and comment it as below:
