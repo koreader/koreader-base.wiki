@@ -95,7 +95,7 @@ Now launch KOReader. It will wait for your computer to connect to gdbserver befo
 
 Suppose the IP address of your device is `192.168.15.244` (which is the default IP address for Kindle with USBNet). Change if your device has another address.
 
-Go to `koreader-base/luajit-2.0/src` inside the directory where you built KOReader. Start `gdb-multiarch`. In the `(gdb)` prompt, inform the architecture, load the symbols, and connect to your device:
+Go to the directory where you built KOReader and do a `cd koreader-arm-*/koreader`. Start `gdb-multiarch`. In the `(gdb)` prompt, inform the architecture, load the symbols, and connect to your device:
 
 ```
 set gnutarget elf32-littlearm
@@ -104,3 +104,13 @@ target remote 192.168.15.244:2345
 ```
 
 Now set any breakpoints you might want to set, then issue the `continue` command to start running.
+
+## Workaround for debugging shared libraries
+
+If you need to set any breakpoints in code outside the main luajit executable, a little trick is needed. For some reason, when using this kind of remote debugging, gdb currently only loads symbols from the libraries if you instruct do to it after the program is already running. So, after you issued `continue` in gdb prompt, interrupt execution (pressing the keys Ctrl+C), and enter the following command:
+
+```
+set solib-search-path libs
+```
+
+Then, symbols from the shared libraries should be loaded.
