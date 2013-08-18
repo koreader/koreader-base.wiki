@@ -39,7 +39,7 @@ XCFLAGS+= -DLUA_USE_ASSERT
 
 The `LUA_USE_APICHECK` and `LUA_USE_ASSERT` are not really needed for our purpose (using remote gdb), but they are often useful for debugging koreader-base.
 
-You may also want to enable Valgrind support, although for this to be useful we still would need to build a valgrind package able to ran in the Kindle or in the Kobo (currently not done yet).
+You may also want to enable Valgrind support, although for this to be useful we still would need to build a valgrind package able to run in the Kindle or in the Kobo (currently not done yet).
 
 ```
 XCFLAGS+= -DLUAJIT_USE_VALGRIND
