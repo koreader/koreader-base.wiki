@@ -95,16 +95,11 @@ Now launch KOReader. It will wait for your computer to connect to gdbserver befo
 
 Suppose the IP address of your device is `192.168.15.244` (which is the default IP address for Kindle with USBNet). Change if your device has another address.
 
-Go to `koreader-base/luajit-2.0/src` inside the directory where you built KOReader. Start gdb-multiarch:
+Go to `koreader-base/luajit-2.0/src` inside the directory where you built KOReader. Start `gdb-multiarch`. In the `(gdb)` prompt, inform the architecture, load the symbols, and connect to your device:
 
 ```
-gdb-multiarch luajit
-```
-
-In the `(gdb)` prompt, inform the architecture and connect to your device:
-
-```
-set architecture arm
+set gnutarget elf32-littlearm
+file luajit
 target remote 192.168.15.244:2345
 ```
 
