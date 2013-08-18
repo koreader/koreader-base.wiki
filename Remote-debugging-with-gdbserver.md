@@ -8,7 +8,7 @@ make clean
 
 ## disable stripping in koreader-base
 
-Edit `koreader-base/Makefile`. For for the following lines and comment them as below:
+Edit `koreader-base/Makefile`. Find the following lines and comment them as below:
 
 ```
 #ifndef EMULATE_READER
