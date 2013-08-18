@@ -107,7 +107,7 @@ Now set any breakpoints you might want to set, then issue the `continue` command
 
 ## Workaround for debugging shared libraries
 
-If you need to set any breakpoints in code outside the main luajit executable, a little trick is needed. For some reason, when using this kind of remote debugging, gdb currently only loads symbols from the libraries if you instruct do to it after the program is already running. So, after you issued `continue` in gdb prompt, interrupt execution (pressing the keys Ctrl+C), and enter the following command:
+If you need to set any breakpoints in code outside the main luajit executable, a little trick is needed. For some reason, when using this kind of remote debugging, gdb currently only loads symbols from the libraries if you instruct do to it after the program is already running. So, after you issued `continue` in gdb prompt, interrupt execution (pressing the keys Ctrl+C in gdb-multiarch, **not in the device**), and enter the following command:
 
 ```
 set solib-search-path libs
