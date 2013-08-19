@@ -81,8 +81,8 @@ The Kindle comes with gdbserver pre-installed, at least on FW 5.x, so you don't 
 
 However, if your device is a Kobo, or a Kindle with a previous FW that does not come with gdbserver, you can download a Debian package and extract the executable.
 
-* For the Kindle: http://packages.debian.org/wheezy/armhf/gdbserver/download
-* For the Kobo: http://packages.debian.org/wheezy/armel/gdbserver/download
+* For the Kindle: http://packages.debian.org/wheezy/armel/gdbserver/download
+* For the Kobo: http://packages.debian.org/wheezy/armhf/gdbserver/download
 
 You can extract the executable as follows:
 
