@@ -6,7 +6,7 @@ First of all, you need to make a debug build. If you have already built KOReader
 make clean
 ```
 
-## disable stripping in koreader-base
+### Disable stripping in koreader-base
 
 Edit `koreader-base/Makefile`. Find the following lines and comment them as below:
 
@@ -20,7 +20,7 @@ Edit `koreader-base/Makefile`. Find the following lines and comment them as belo
 #endif
 ```
 
-## koreader-base building settings
+### koreader-base building settings
 
 Edit `koreader-base/Makefile.defs`. Look for the following line and comment it as below:
 
@@ -34,7 +34,7 @@ And uncomment the following line:
 BASE_CFLAGS:=-O0 -g
 ```
 
-## luajit building settings
+### LuaJIT building settings
 
 Edit `koreader-base/luajit-2.0/src/Makefile`. Look for and uncomment the following lines:
 
@@ -59,7 +59,7 @@ You may also want to enable Valgrind support, although for this to be useful we 
 XCFLAGS+= -DLUAJIT_USE_VALGRIND
 ```
 
-## Build it
+### Build it
 
 Build KOReader as usual. For the Kindle:
 
@@ -75,7 +75,23 @@ make TARGET_DEVICE=KOBO koboupdate
 
 # Running in your device
 
+### Installing gdbserver
+
 The Kindle comes with gdbserver pre-installed, at least on FW 5.x, so you don't need to install any additional software in the device.
+
+However, if your device is a Kobo, or a Kindle with a previous FW that does not come with gdbserver, you can download a Debian package and extract the executable.
+
+* For the Kindle: http://packages.debian.org/wheezy/armhf/gdbserver/download
+* For the Kobo: http://packages.debian.org/wheezy/armel/gdbserver/download
+
+You can extract the executable as follows:
+
+```
+ar x gdbserver_*.deb
+tar zxvf data.tar.gz ./usr/bin/gdbserver
+```
+
+### Setting up gdbserver
 
 Edit the shell script `koreader.sh` or `koreader_kobo.sh` present in your device. Look for the line which calls `reader.lua`:
 
@@ -105,7 +121,7 @@ target remote 192.168.15.244:2345
 
 Now set any breakpoints you might want to set, then issue the `continue` command to start running.
 
-## Workaround for debugging shared libraries
+### Workaround for debugging shared libraries
 
 If you need to set any breakpoints in code outside the main luajit executable, a little trick is needed. For some reason, when using this kind of remote debugging, gdb currently only loads symbols from the libraries if you instruct do to it after the program is already running. So, after you issued `continue` in gdb prompt, interrupt execution (pressing the keys Ctrl+C in gdb-multiarch, **not in the device**), and enter the following command:
 
