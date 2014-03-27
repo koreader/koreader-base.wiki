@@ -1,32 +1,18 @@
+## General
+* Indentation - 4 spaces
+* Line Length - 80 characters
 
-* Booleans
+## Naming
+* ClassName - UpperCamelCase
+* Functions - lowerCamelCase
+* Variables - all_lower_case_with_underscores
+* Constants - ALL_UPPER_CASE_WITH_UNDERSCORES
+* Filenames - shortnouns
 
-It can be helpful to prefix Boolean values or functions used as predicates with
-is, such as is_directory rather than directory
+### exceptions:
 
-
-* Function naming
-
-camelCap
-
-
-* Variable naming
-
-  * All variables should use underscores: offset_x
-  * global variables should be prefixed with `G_`: G_width
-
-
-
-* Constants
-ALL_CAPS
-
-
-* Module/package naming
-
-Module names are often nouns with names that are short and lowercase, with
-nothing between words.
-
-
+* global variables should be prefixed with `G_`: `G_width`
+* boolean variables should be prefixed as predicates: `is_directory`
 * i, k, v, and t are often used as follows:
 
 ```lua
@@ -35,16 +21,7 @@ for i,v in ipairs(t) ... end
 mt.__newindex = function(t, k, v) ... end
 ```
 
-
-* Class names
-
-Class names (or at least metatables representing classes) may be mixed case
-(BankAccount), or they might not be. If so, acronyms (e.g. XML) might only
-uppercase the first letter (XmlDocument).
-
-
-
-**Some other tips might be useful:**
+## Tips
 
 * Use locals rather than globals whenever possible.
 
@@ -56,9 +33,9 @@ construct is being terminated:
 
 ```lua
 for i,v in ipairs(t) do
-	if type(v) == "string" then
-		...lots of code here...
-	end -- if string
+    if type(v) == "string" then
+        ...lots of code here...
+    end -- if string
 end -- for each t
 ```
 
