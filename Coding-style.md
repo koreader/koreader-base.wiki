@@ -3,7 +3,7 @@
 * Line Length - 80 characters
 
 ## Naming
-* ClassName - UpperCamelCase
+* Classnames - UpperCamelCase
 * Functions - lowerCamelCase
 * Variables - all_lower_case_with_underscores
 * Constants - ALL_UPPER_CASE_WITH_UNDERSCORES
