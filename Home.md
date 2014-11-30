@@ -12,6 +12,7 @@ koreader-base is the backend that powsers KOReader and KindlePdfViewer.
 * [Build Environment Setup Guide][build_env], by @Kai771
 * [Bug Hunting in Koreader-basae][bug-hunt-base]
 * [[Remote debugging with gdbserver]]
+* [[Unit testing]]
 
 ## Archive
 * [[Lua/C-API modules (before porting to LuaJIT FFI)|Lua-C-API-modules-archive]]
