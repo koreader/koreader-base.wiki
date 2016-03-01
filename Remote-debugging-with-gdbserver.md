@@ -33,7 +33,7 @@ And uncomment the following line:
 ```
 BASE_CFLAGS:=-O0 -g
 ```
-
+For kindles with gdb 6.6 buildin, which only reads DWARF2, `-gdwarf-2`should also be used.
 ### LuaJIT building settings
 
 Edit `koreader-base/luajit-2.0/src/Makefile`. Look for and uncomment the following lines:
@@ -41,6 +41,7 @@ Edit `koreader-base/luajit-2.0/src/Makefile`. Look for and uncomment the followi
 ```
 CCDEBUG= -g
 ```
+For kindles, `-gdwarf-2` should be added to avoid Dwarf error.
 ```
 XCFLAGS+= -DLUAJIT_USE_GDBJIT
 ```
