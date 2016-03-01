@@ -105,7 +105,10 @@ Prefix the line with `gdbserver :2345 ./luajit ./koreader-base `. You might also
 ```
 gdbserver :2345 ./luajit ./koreader-base ./reader.lua "$@"
 ```
-
+For kindles, Add this line to the Iptables part.
+```
+iptables -A INPUT -i wlan0 -p tcp --dport 2345 -j ACCEPT
+``` 
 Now launch KOReader. It will wait for your computer to connect to gdbserver before proceeding.
 
 # Debugging from your computer
