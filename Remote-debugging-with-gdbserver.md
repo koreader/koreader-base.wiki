@@ -64,8 +64,8 @@ XCFLAGS+= -DLUAJIT_USE_VALGRIND
 
 Most of this applies to the old buildsystem, since the move to CMake, things have changed a bit. Raw braindump incoming:
 
-* -Og is nice if the GCC version handles it
-* libpng fails to link w/ -g3, use -g
+* ```-Og``` is nice if the GCC version handles it
+* libpng fails to link w/ ```-g3```, use ```-g```
 * We don't have the luajit tree from a clean checkout with the new CMake stuff, so just add ```CCDEBUG=\"-g\" XCFLAGS=\"-DLUAJIT_USE_GDBJIT -DLUA_USE_APICHECK -DLUA_USE_ASSERT\"`` after TARGET_FLAGS in ```thirdparty/luajit/CMakeLists.txt```
 * Disable stripping by simply passing ```STRIP=true``` to make
 * Kill some stray hardcoded -O3... ```sed -e 's/-O3//g' -i third.Makefile thirdparty/libk2pdfopt/CMakeLists.txt && sed -e 's/-DCMAKE_BUILD_TYPE=Release/-DCMAKE_BUILD_TYPE=Debug/g' -i third.Makefile && sed -e 's/-DNDEBUG=1//' -i thirdparty/kpvcrlib/CMakeLists.txt```
