@@ -25,7 +25,7 @@ UI irrelevant features should be covered by test cases. We are using busted (htt
 We are lacking test cases heavily. So if you would like to help with source code, but cannot find an interesting feature to work on, adding test cases for existing components is really appreciated.
 
 ## Order of Requires
-Please order the requires in following rules,
+Please order the requires according to the following rules:
 ```lua
 local Class = require("class")  -- Uppercase class
 local Device = require("device")  -- Uppercase class
@@ -35,7 +35,7 @@ local _ = require("gettext")  -- Symbol
 local T = require("ffi/util").template  -- One of the functions in a file
 local V = require("utils2").version  -- The other function, ordered by ASCII.
 ```
-The benefit of ordering requires is obvious -- developers can easily find whether a dependency has been required already even he does not use an advanced editor or on the web page, and reduces the possibility to redundantly require a dependency. Keeping the requires ordered is also not a heavy duty except for the first time.
+The benefit of ordering requires is obvious: developers can easily find whether a dependency has been required already even when not using an advanced editor or on the web page, and reduces the possibility to redundantly require a dependency. Keeping the requires ordered is also not a heavy duty except for the first time.
 
 ## Tips
 
