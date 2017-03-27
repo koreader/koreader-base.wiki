@@ -21,6 +21,16 @@ for i,v in ipairs(t) ... end
 mt.__newindex = function(t, k, v) ... end
 ```
 
+## Order of Requires
+Please order the requires in following rules,
+local Class = require("class")  -- Uppercase class
+local Device = require("device")  -- Uppercase class
+local func = require("func")  -- Lowercase function
+local glob = require("glob")  -- Lowercase function
+local _ = require("gettext")  -- Symbol
+local T = require("ffi/util").template  -- One of the functions in a file
+local V = require("utils2").version  -- The other function, ordered by ASCII.
+
 ## Tips
 
 * Use locals rather than globals whenever possible.
