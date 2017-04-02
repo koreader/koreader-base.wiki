@@ -26,7 +26,8 @@ UI irrelevant features should be covered by test cases. We are using busted (htt
 We are lacking test cases heavily. So if you would like to help with source code, but cannot find an interesting feature to work on, adding test cases for existing components is really appreciated.
 
 ## Assertions
-Lua provides both error() and assert() functions. (https://www.lua.org/pil/8.3.html) Though we do not use it too often, they are still very useful tools to help track unexpected situations and also to save other developers time of debugging. Assertions should be avoided in following situations.
+Lua provides both error() and assert() functions. (https://www.lua.org/pil/8.3.html) Though we do not use it too often, they are still very useful tools to help track unexpected situations and also to save other developers time of debugging.
+* Assertions should be avoided in following situations.
 
 -- Checking the input parameters of a function.
 Usually this should be covered by the return value of a function.
@@ -37,7 +38,7 @@ Do not expect a file can always be opened.
 -- loadfile / loadstring
 An external source file may be edited unexpectedly, and causes trouble.
 
-Assertions are suggested in the following situations.
+* Assertions are suggested in the following situations.
 
 -- Unreasonable values in the middle of some logic. E.g.
 ```lua
