@@ -22,7 +22,58 @@ mt.__newindex = function(t, k, v) ... end
 ```
 ## Unit Tests
 UI irrelevant features should be covered by test cases. We are using busted (https://olivinelabs.com/busted/) Lua test framework. You may find samples at https://github.com/koreader/koreader/tree/master/spec/unit (front) or https://github.com/koreader/koreader-base/tree/master/spec/unit (base).
+
 We are lacking test cases heavily. So if you would like to help with source code, but cannot find an interesting feature to work on, adding test cases for existing components is really appreciated.
+
+## Assertions
+Lua provides both error() and assert() functions. (https://www.lua.org/pil/8.3.html) Though we do not use it too often, they are still very useful tools to help track unexpected situations and also to save other developers time of debugging. Assertions should be avoided in following situations.
+
+-- Checking the input parameters of a function.
+Usually this should be covered by the return value of a function.
+
+-- System IO
+Do not expect a file can always be opened.
+
+-- loadfile / loadstring
+An external source file may be edited unexpectedly, and causes trouble.
+
+Assertions are suggested in the following situations.
+
+-- Unreasonable values in the middle of some logic. E.g.
+```lua
+local x = 100
+local y = min(1, x)
+assert(y <= 1, "Any reason y could be larger than 1?")
+```
+
+-- Delay referred variables. E.g.
+```lua
+function C:setConfig(config)
+    self.config = config
+end
+
+function C:loadConfig()
+    assert(self.config ~= nil, "Have you forgotten to call setConfig?")
+end
+```
+or
+```lua
+local D = C:new{}
+
+function D:makeChoice(p)
+    if p then
+        return D:doSomething()
+    else
+        return D:doSomethingElse()
+    end
+end
+
+function D:doSomething() end
+
+function D:doSomethingElse()
+    assert(self.default_value, "Once makeChoice(false) is called, default_value is expected")
+end
+```
 
 ## Order of Requires
 Please order the requires according to the following rules:
