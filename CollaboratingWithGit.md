@@ -10,6 +10,11 @@ First you need to add the official repo to your remote repo list:
 git remote add upstream git@github.com:koreader/koreader.git
 ```
 
+For koreader-base that is:
+```bash
+git remote add upstream git@github.com:koreader/koreader-base.git
+```
+
 You can verify the remote repo is successfully added by using:
 ```bash
 git remote -v show
