@@ -1,11 +1,12 @@
 Unit tests are automatically performed using [busted](http://olivinelabs.com/busted/). It depends on `luarocks`.
 
-Busted v2 doesn't support the `-l` flag, so for now unit testing depends on v1.10. To grab it, run this in a directory of your choice:
+To grab busted, install the same version [as used in the automated tests](https://github.com/koreader/koreader/blob/master/.ci/install.sh). At the time of writing that is 2.0.rc12-1:
+```bash
+mkdir $HOME/.luarocks
+cp /etc/luarocks/config.lua $HOME/.luarocks/config.lua
+echo "wrap_bin_scripts = false" >> $HOME/.luarocks/config.lua
+luarocks --local install busted 2.0.rc12-1
 ```
-git clone https://github.com/Olivine-Labs/busted/
-```
-Then install version 1.10:
-```
-cd busted && git checkout v1.10.0 && sudo luarocks make && cd ..
-```
-If all went well, you'll now be able to run `make test` (for koreader-base) and `make testfront` (for the frontend).
+Then you can set up the environment variables with `./kodev activate`.
+
+If all went well, you'll now be able to run `./kodev test front` (for the frontend) or `./kodev test base` (for koreader-base).
