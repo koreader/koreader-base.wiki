@@ -2,7 +2,7 @@ Welcome to the koreader-base WIKI!
 
 
 ## Introduction
-koreader-base is the backend that powsers KOReader and KindlePdfViewer.
+koreader-base is the backend that powers KOReader and KindlePdfViewer.
 
 
 ## Dev Documents
