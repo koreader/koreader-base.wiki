@@ -96,7 +96,9 @@ Names of functions should be a verb or a verb-noun phrase in first person tense,
 
 -- If a function should be private, prefix it with an underscore.
 
--- If the function indicates a state and should be in passive tense, the "is" or "are" can be omitted. E.g.
+-- If the function indicates a state and should be in passive tense or an adjective, the "is" or "are" can be omitted.
+
+E.g.
 ```lua
 function AWidget:onCloseWidget()
   -- An event handler to listen to "CloseWidget" event.
@@ -111,8 +113,14 @@ function AWidget:saveSettings()
 end
 
 function AWidget:_settingsChanged()
-  -- A private function to check wether the settings are changed.
+  -- A private function to check whether the settings are changed.
   -- Using _areSettingsChanged() is also acceptable.
+  if self:_settingsEmpty() then return false end
+end
+
+function AWidget:_settingsEmpty()
+  -- A private function to check whether the settings are empty.
+  -- Using _areSettingsEmpty() is also acceptable.
 end
 
 function AWidget:_saveSettings()
