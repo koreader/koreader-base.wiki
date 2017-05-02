@@ -30,12 +30,15 @@ Lua provides both error() and assert() functions. (https://www.lua.org/pil/8.3.h
 * Assertions should be avoided in following situations.
 
 -- Checking the input parameters of a function.
+
 Usually this should be covered by the return value of a function.
 
 -- System IO
+
 Do not expect a file can always be opened.
 
 -- loadfile / loadstring
+
 An external source file may be edited unexpectedly, and causes trouble.
 
 * Assertions are suggested in the following situations.
@@ -94,7 +97,7 @@ The benefit of ordering requires is obvious: developers can easily find whether 
 ## Function naming
 Names of functions should be a verb or a verb-noun phrase in first person tense, except for event handlers, which should be named as on + EventType.
 
--- If a function should be private, prefix it with an underscore.
+-- If the function should be private, prefix it with an underscore.
 
 -- If the function indicates a state and should be in passive tense or an adjective, the "is" or "are" can be omitted.
 
@@ -130,7 +133,7 @@ end
 
 More background
 
-Lua does not provide event mechanism, so KOReader has its own event system. In short, a Widget can listen to the events by defining an "on + EventType" function. The implementation is in EventListener (frontend/ui/widget/eventlistener.lua), WidgetContainer (frontend/ui/widget/container/widgetcontainer.lua) and UIManager (frontend/ui/uimanager.lua).
+Lua does not provide event mechanism, so KOReader has its own event system. In short, a Widget can listen to the events by defining an "on + EventType" function. The implementation is in [EventListener](https://github.com/koreader/koreader/blob/master/frontend/ui/widget/eventlistener.lua), [WidgetContainer](https://github.com/koreader/koreader/blob/master/frontend/ui/widget/container/widgetcontainer.lua) and [UIManager](https://github.com/koreader/koreader/blob/master/frontend/ui/uimanager.lua).
 
 ## Tips
 
