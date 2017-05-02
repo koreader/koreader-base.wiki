@@ -76,6 +76,8 @@ function D:doSomethingElse()
 end
 ```
 
+If the failure can be silently ignored, e.g. an optional component may malfunction, but user can still use major functions, a ```Dbg:dassert()``` is preferred. It's a no-op on end-users' devices.
+
 ## Order of Requires
 Please order the requires according to the following rules:
 ```lua
@@ -88,6 +90,39 @@ local T = require("ffi/util").template  -- One of the functions in a file
 local V = require("utils2").version  -- The other function, ordered by ASCII.
 ```
 The benefit of ordering requires is obvious: developers can easily find whether a dependency has been required already even when not using an advanced editor or on the web page, and reduces the possibility to redundantly require a dependency. Keeping the requires ordered is also not a heavy duty except for the first time.
+
+## Function naming
+Names of functions should be a verb or a verb-noun phrase in first person tense, except for event handlers, which should be named as on + EventType.
+
+-- If a function should be private, prefix it with an underscore.
+
+-- If the function indicates a state and should be in passive tense, the "is" or "are" can be omitted. E.g.
+```lua
+function AWidget:onCloseWidget()
+  -- An event handler to listen to "CloseWidget" event.
+  self.saveSettings()
+end
+
+function AWidget:saveSettings()
+  -- A regular function to save settings.
+  if self:_settingsChanged() then
+    self:_saveSettings()
+  end
+end
+
+function AWidget:_settingsChanged()
+  -- A private function to check wether the settings are changed.
+  -- Using _areSettingsChanged() is also acceptable.
+end
+
+function AWidget:_saveSettings()
+  -- A private function to do the real saving work.
+end
+```
+
+More background
+
+Lua does not provide event mechanism, so KOReader has its own event system. In short, a Widget can listen to the events by defining an "on + EventType" function. The implementation is in EventListener (frontend/ui/widget/eventlistener.lua), WidgetContainer (frontend/ui/widget/container/widgetcontainer.lua) and UIManager (frontend/ui/uimanager.lua).
 
 ## Tips
 
