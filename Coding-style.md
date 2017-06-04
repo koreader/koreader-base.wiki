@@ -25,6 +25,27 @@ UI irrelevant features should be covered by test cases. We are using busted (htt
 
 We are lacking test cases heavily. So if you would like to help with source code, but cannot find an interesting feature to work on, adding test cases for existing components is really appreciated.
 
+File insulation in busted is disabled by default. So to make other tests happy, please ensure to clean up any changes. E.g: modified modules, settings, temporary files, etc.
+
+A simple way to ensure nothing left is to run busted manually with
+```
+./kodev make
+cd koreader-emulator-x86_64-linux-gnu/koreader/
+busted --lua='./luajit' \
+       --no-auto-insulate \
+       --lazy \
+       --exclude-tags=notest \
+       --shuffle \
+       --repeat=10 \
+       -o './spec/front/unit/verbose_print' \
+       spec/front/unit
+```
+Replace 'front' with 'base' to execute tests in base.
+
+Shuffle and repeat have not been enabled by default, because lots of tests violate the rule. But the failure tests should be fixed and these options will be enabled soon or later.
+
+```package.unload()``` and ```package.replace()``` in ```commonrequire``` may help to handle Lua packages.
+
 ## Assertions
 Lua provides both error() and assert() functions. (https://www.lua.org/pil/8.3.html) Though we do not use it too often, they are still very useful tools to help track unexpected situations and also to save other developers time of debugging.
 * Assertions should be avoided in following situations.
