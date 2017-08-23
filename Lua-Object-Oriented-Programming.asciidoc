@@ -1,6 +1,7 @@
 Lua itself is not an Object-Oriented language. But it's metatable system can provide even more powerful functionality.
 It's really easy to misuse the metatable system. Follow the example would make life easier.
 
+```lua
 -- Define a "Base" table.
 local Base = {}
 
@@ -64,3 +65,4 @@ Derived:new():render()
 -- Base:init()
 -- Derived:init()
 -- Derived:render()
+```
