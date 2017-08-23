@@ -39,15 +39,16 @@ local Derived = Base:extend()
 -- necessary, since Base:new() provides similar functionality. But we would like both
 -- Base:init() and Derived:init() to be executed.
 function Derived:new(o)
-    -- Note: this line is triple important, we should prefer self / Derived instead of
-    -- Base to ensure override functions can take effect.
+    -- Note: this line is triple important, we should prefer self / Derived instead
+    -- of Base to ensure override functions can take effect.
     -- Changing it to Base:new(o) to have a try.
     o = Base.new(self, o)
     Derived.init(o)
     return o
 end
 
--- This function should override Base:init(). But both should be actively called in new().
+-- This function should override Base:init(). But both should be actively called in
+-- Derived:new().
 function Derived:init()
     print("Derived:init()")
 end
