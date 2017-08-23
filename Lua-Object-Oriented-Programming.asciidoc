@@ -20,7 +20,8 @@ function Base:new(o)
     return o
 end
 
--- The init() function of Base. Note, it is also executed when an instance of a derived class is created.
+-- The init() function of Base. Note, it is also executed when an instance of a
+-- derived class is created.
 -- The tricky is in Derived:new() function.
 function Base:init()
     print("Base:init()")
@@ -34,11 +35,12 @@ end
 -- Define a Derived table.
 local Derived = Base:extend()
 
--- Create a new instance of Derived class. Note: usually this function is not necessary, since Base:new() provides
--- similar functionality. But we would like both Base:init() and Derived:init() to be executed.
+-- Create a new instance of Derived class. Note: usually this function is not
+-- necessary, since Base:new() provides similar functionality. But we would like both
+-- Base:init() and Derived:init() to be executed.
 function Derived:new(o)
-    -- Note: this line is triple important, we should prefer self / Derived instead of Base to ensure override
-    -- functions can take effect.
+    -- Note: this line is triple important, we should prefer self / Derived instead of
+    -- Base to ensure override functions can take effect.
     -- Changing it to Base:new(o) to have a try.
     o = Base.new(self, o)
     Derived.init(o)
