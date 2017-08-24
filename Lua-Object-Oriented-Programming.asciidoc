@@ -1,5 +1,6 @@
 Lua itself is not an Object-Oriented language. But its metatable system can provide even more powerful functionality.
 It's really easy to misuse the metatable system. Follow the example would make life easier.
+Rule one and rule last: Both class and instance are tables.
 
 ```lua
 -- Define a "Base" table.
