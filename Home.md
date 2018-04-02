@@ -10,6 +10,7 @@ koreader-base is the backend that powers KOReader and KindlePdfViewer.
 * [[APIs|API]]
 * [Build Environment Setup Guide][build_env], by @Kai771
 * [[Remote debugging with gdbserver]]
+* [MuPDF Explored](https://ghostscript.com/~robin/mupdf_explored.pdf) is a book with useful information about MuPDF internals.
 
 ## Archive
 * [[Lua/C-API modules (before porting to LuaJIT FFI)|Lua-C-API-modules-archive]]
