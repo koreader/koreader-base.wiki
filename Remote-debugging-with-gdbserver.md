@@ -1,9 +1,15 @@
 # Making a debug build
 
-First of all, you need to make a debug build. If you have already built KOReader, clean your tree:
+First of all, you need to make a debug build. The easiest way is to use the `kodev` script in front with a `--debug flag`, for example:
 
 ```
-make clean
+kodev release --debug pocketbook
+```
+
+Alternatively you can use:
+
+```
+make KODEBUG=1
 ```
 
 ### Disable stripping in koreader-base
