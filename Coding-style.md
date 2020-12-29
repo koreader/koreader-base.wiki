@@ -1,6 +1,6 @@
 ## General
 * Indentation - 4 spaces
-* Line Length - 80 characters
+* Line Length - 100 characters as a rule of thumb, but please don't make code uglier and harder to grep with forced linebreaks to stick to an artificial limit
 
 ## Naming
 * Classnames - UpperCamelCase
