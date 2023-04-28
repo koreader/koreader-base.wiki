@@ -158,9 +158,10 @@ Lua does not provide event mechanism, so KOReader has its own event system. In s
 
 ## Tips
 
-* Use locals rather than globals whenever possible.
+### Local variables
+Use locals rather than globals whenever possible!
 
-* End terminator
+### End terminator
 
 Because "end" is a terminator for many different constructs, it can help the
 reader (especially in a large block) if a comment is used to clarify which
@@ -174,12 +175,12 @@ for i,v in ipairs(t) do
 end -- for each t
 ```
 
-* Check empty table
+### Check empty table
 
 Determine if a table t is empty (including non-integer keys, which #t ignores):
 
 ```lua
-    if next(t) == nil then ...
+    if next(t) == nil then ... end
 ```
 
 Reference: http://lua-users.org/wiki/LuaStyleGuide
