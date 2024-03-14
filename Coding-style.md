@@ -15,6 +15,9 @@
 * boolean variables should be prefixed as predicates: `is_directory`
 * i, k, v, and t are often used as follows:
 
+## Strings in UI
+Text strings in the program should normally use `Sentence case`, not `Title Case`. For further UI notes, see the documentation for [InputDialog](http://koreader.rocks/doc/modules/ui.widget.inputdialog.html) and related widgets.
+
 ```lua
 for k,v in pairs(t) ... end
 for i,v in ipairs(t) ... end
