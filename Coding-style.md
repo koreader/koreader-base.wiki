@@ -15,14 +15,15 @@
 * boolean variables should be prefixed as predicates: `is_directory`
 * i, k, v, and t are often used as follows:
 
-## Strings in UI
-Text strings in the program should normally use `Sentence case`, not `Title Case`. For further UI notes, see the documentation for [InputDialog](http://koreader.rocks/doc/modules/ui.widget.inputdialog.html) and related widgets.
-
 ```lua
 for k,v in pairs(t) ... end
 for i,v in ipairs(t) ... end
 mt.__newindex = function(t, k, v) ... end
 ```
+
+## Strings in UI
+Text strings in the program should normally use `Sentence case`, not `Title Case`. For further UI notes, see the documentation for [InputDialog](http://koreader.rocks/doc/modules/ui.widget.inputdialog.html) and related widgets.
+
 ## Unit Tests
 UI irrelevant features should be covered by test cases. We are using busted (https://olivinelabs.com/busted/) Lua test framework. You may find samples at https://github.com/koreader/koreader/tree/master/spec/unit (front) or https://github.com/koreader/koreader-base/tree/master/spec/unit (base).
 
