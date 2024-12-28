@@ -1,6 +1,7 @@
 ## General
 * Indentation - 4 spaces
 * Line Length - 100 characters as a rule of thumb, but please don't make code uglier and harder to grep with forced linebreaks to stick to an artificial limit
+* If you like to use an autoformatter, try to limit it to only modifications. Most editors have a setting to that effect.
 
 ## Naming
 * Classnames - UpperCamelCase
